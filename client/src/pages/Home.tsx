@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useLocation, useRoute } from "wouter";
-import { History, Delete, Check, X, ArrowLeft, Trash2, Minus, Plus, CircleDollarSign, Coins } from "lucide-react";
+import { History, Delete, Check, X, ArrowLeft, Trash2, Minus, Plus, Coins } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -69,7 +69,7 @@ interface ExpenseRecord {
 
 export default function Home() {
   const { t } = useLanguage();
-  const { currency, config } = useCurrency();
+  const { currency, getSymbol, config } = useCurrency();
   const [amount, setAmount] = useState("");
   const [entryMode, setEntryMode] = useState<EntryMode>("money");
   const [transactionType, setTransactionType] = useState<TransactionType>("expense");
@@ -100,7 +100,6 @@ export default function Home() {
   const activeDecimals = entryMode === "points" ? 0 : config.decimals;
   const unitLabel = entryMode === "points" ? t("points") : t("money");
   const unitSubLabel = entryMode === "points" ? t("points") : config.code;
-  const UnitIcon = entryMode === "points" ? Coins : CircleDollarSign;
   
   // 表示用のフォーマット済みテキストを計算
   const displayText = amount ? (() => {
@@ -506,7 +505,11 @@ export default function Home() {
                 <span
                   className={`font-bold leading-none ${entryMode === "points" ? "text-2xl uppercase" : "text-3xl"}`}
                 >
-                  <UnitIcon className="w-7 h-7" strokeWidth={2.5} aria-hidden="true" />
+                  {entryMode === "points" ? (
+                    <Coins className="w-7 h-7" strokeWidth={2.5} aria-hidden="true" />
+                  ) : (
+                    getSymbol()
+                  )}
                 </span>
                 <span className="mt-0.5 text-[8px] font-black uppercase tracking-widest text-muted-foreground/50">
                   {unitSubLabel}
