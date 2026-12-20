@@ -61,7 +61,7 @@ Cloudflare PagesはGitHubのブランチへのpushで自動デプロイし、Pul
 
 ## 旧Vercel URLのリダイレクト
 
-新ドメインが正常に表示できることを確認した後、旧Vercelプロジェクトをリダイレクト専用デプロイにします。プロジェクトルートに次の `vercel.json` を置いてデプロイすると、旧URLのパスを維持したまま新ドメインへ移せます。
+新ドメインが正常に表示できることを確認した後、旧Vercelプロジェクトをリダイレクト専用デプロイにします。プロジェクトルートの `vercel.json`（現在は `/lp` などを直接開くための `rewrites` を設定）を次の内容に置き換えてデプロイすると、旧URLのパスを維持したまま新ドメインへ移せます。
 
 ```json
 {
@@ -82,6 +82,7 @@ Cloudflare PagesはGitHubのブランチへのpushで自動デプロイし、Pul
 
 - [ ] Pagesの `*.pages.dev` で `/`、`/lp`、`/history` を確認
 - [ ] カスタムドメインのSSLが有効
+- [ ] `client/index.html` の `canonical` と `og:url` を `https://sakukiro.ritastella.com/` に変更（開通までは旧URLを指定）
 - [ ] 新URLで新規記録・収入記録・履歴・CSV出力を確認
 - [ ] 新URLでPWAの再インストールが必要なことを利用者へ案内
 - [ ] 既存ユーザーへ、切替前のCSV保存と旧URLの利用期限を案内
